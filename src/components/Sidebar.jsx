@@ -1,19 +1,15 @@
 
 import { NavLink } from "react-router-dom";
+
 import {
   LayoutDashboard,
   BedDouble,
   CalendarDays,
-  Settings,
-  ClipboardList
+  ShieldCheck,
+  ClipboardList,
 } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
-
 function Sidebar() {
-  const { user } = useAuth();
-  const isAdmin = user?.role === "ADMIN";
-
   return (
     <aside className="sidebar">
       <p className="sidebar-heading">MAIN MENU</p>
@@ -33,21 +29,17 @@ function Sidebar() {
         My Bookings
       </NavLink>
 
-      {isAdmin && (
-        <>
-          <p className="sidebar-heading">ADMINISTRATION</p>
+      <p className="sidebar-heading">ADMINISTRATION</p>
 
-          <NavLink to="/admin/rooms" className="sidebar-link">
-            <Settings size={19} />
-            Manage Rooms
-          </NavLink>
+      <NavLink to="/admin/rooms" className="sidebar-link">
+        <ShieldCheck size={19} />
+        Admin Rooms
+      </NavLink>
 
-          <NavLink to="/admin/bookings" className="sidebar-link">
-            <ClipboardList size={19} />
-            Manage Bookings
-          </NavLink>
-        </>
-      )}
+      <NavLink to="/admin/bookings" className="sidebar-link">
+        <ClipboardList size={19} />
+        Admin Bookings
+      </NavLink>
     </aside>
   );
 }

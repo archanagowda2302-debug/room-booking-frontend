@@ -14,6 +14,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Rooms from "./pages/Rooms";
 import MyBookings from "./pages/MyBookings";
+import AdminRooms from "./pages/AdminRooms";
+import AdminBookings from "./pages/AdminBookings";
 
 import "./App.css";
 
@@ -31,6 +33,8 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/rooms" element={<Rooms />} />
             <Route path="/my-bookings" element={<MyBookings />} />
+            <Route path="/admin/rooms" element={<AdminRooms />} />
+            <Route path="/admin/bookings" element={<AdminBookings />} />
           </Route>
         </Routes>
       </BrowserRouter>

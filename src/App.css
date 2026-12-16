@@ -971,3 +971,767 @@ button, input {
     flex-direction: column;
   }
 }
+
+/* =========================
+   ADMIN ROOM MANAGEMENT
+========================= */
+
+.admin-rooms-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+  background: #f5f7fb;
+}
+
+.admin-rooms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.admin-rooms-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.admin-rooms-header p {
+  color: #7a8496;
+  font-size: 14px;
+}
+
+.add-room-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 19px;
+  background: #244b91;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-room-button:hover,
+.form-save-button:hover {
+  background: #18396f;
+}
+
+.admin-room-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.admin-room-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 23px;
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  color: #315a99;
+}
+
+.admin-room-stat h3 {
+  font-size: 25px;
+  color: #172b4d;
+  margin-bottom: 5px;
+}
+
+.admin-room-stat p {
+  color: #8792a5;
+  font-size: 13px;
+}
+
+.admin-room-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.admin-room-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #8792a5;
+}
+
+.admin-room-search input {
+  width: 100%;
+  height: 46px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+.admin-refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 17px;
+  background: white;
+  border: 1px solid #dce2eb;
+  color: #244b91;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-room-table-section {
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-table-heading h2 {
+  font-size: 19px;
+}
+
+.admin-table-heading span {
+  font-size: 13px;
+  color: #8792a5;
+}
+
+.admin-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-rooms-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.admin-rooms-table th {
+  text-align: left;
+  padding: 16px 18px;
+  background: #f9fafc;
+  color: #758198;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-rooms-table td {
+  padding: 17px 18px;
+  border-top: 1px solid #edf0f5;
+  color: #475467;
+  font-size: 13px;
+}
+
+.admin-rooms-table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.admin-room-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.admin-room-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf0ff;
+  color: #315a99;
+  border-radius: 9px;
+}
+
+.admin-room-name strong {
+  display: block;
+  color: #172b4d;
+  margin-bottom: 5px;
+}
+
+.admin-room-name small {
+  display: block;
+  color: #8792a5;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capacity-value {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.room-status-available,
+.room-status-unavailable {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.room-status-available {
+  color: #16834b;
+  background: #eaf8ef;
+}
+
+.room-status-unavailable {
+  color: #c62828;
+  background: #fff0f0;
+}
+
+.room-action-buttons {
+  display: flex;
+  gap: 9px;
+}
+
+.edit-room-button,
+.delete-room-button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.edit-room-button {
+  background: #eaf0ff;
+  color: #244b91;
+}
+
+.delete-room-button {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.edit-room-button:hover {
+  background: #dbe6ff;
+}
+
+.delete-room-button:hover {
+  background: #ffe1e1;
+}
+
+.delete-room-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-table-empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: #8792a5;
+}
+
+.admin-table-empty svg {
+  color: #315a99;
+  margin-bottom: 12px;
+}
+
+.admin-table-empty h3 {
+  color: #344054;
+  margin-bottom: 8px;
+}
+
+/* FORM OVERLAY */
+
+.room-form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 48, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.room-form-card {
+  width: 100%;
+  max-width: 650px;
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+  margin: auto;
+}
+
+.room-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.room-form-header h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.room-form-header p {
+  color: #8792a5;
+  font-size: 13px;
+}
+
+.close-form-button {
+  border: none;
+  background: #f1f3f7;
+  width: 35px;
+  height: 35px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+.room-form-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #475467;
+}
+
+.room-form-field input,
+.room-form-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.room-form-field input:focus,
+.room-form-field textarea:focus {
+  border-color: #315a99;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.room-availability-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: #475467;
+}
+
+.room-availability-field input {
+  width: 16px;
+  height: 16px;
+  accent-color: #244b91;
+}
+
+.room-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.form-cancel-button,
+.form-save-button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.form-cancel-button {
+  background: #edf1f7;
+  color: #475467;
+}
+
+.form-save-button {
+  background: #244b91;
+  color: white;
+}
+
+.form-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-error,
+.admin-success {
+  padding: 14px 17px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.admin-error {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.admin-success {
+  background: #eaf8ef;
+  color: #16834b;
+}
+
+@media (max-width: 850px) {
+  .admin-rooms-content {
+    padding: 22px;
+  }
+
+  .admin-room-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-rooms-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-room-toolbar {
+    flex-direction: column;
+  }
+
+  .admin-room-search {
+    min-height: 46px;
+  }
+
+  .admin-refresh-button {
+    min-height: 43px;
+    justify-content: center;
+  }
+
+  .room-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width,
+  .room-availability-field {
+    grid-column: auto;
+  }
+
+  .room-form-card {
+    padding: 20px;
+  }
+}
+
+/* ADMIN BOOKINGS */
+
+.admin-bookings-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  background: #f7f8fc;
+  min-height: calc(100vh - 70px);
+}
+
+.admin-bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.admin-bookings-header h1 {
+  font-size: 27px;
+  color: #17243b;
+  margin-bottom: 7px;
+}
+
+.admin-bookings-header p {
+  color: #7b8495;
+}
+
+.refresh-button {
+  padding: 11px 19px;
+  background: #172b4d;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.admin-booking-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.admin-booking-stat {
+  background: white;
+  border: 1px solid #e8ebf1;
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #243b63;
+}
+
+.admin-booking-stat h3 {
+  font-size: 24px;
+  color: #17243b;
+}
+
+.admin-booking-stat p {
+  color: #7b8495;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.admin-bookings-panel {
+  background: white;
+  border: 1px solid #e8ebf1;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.admin-bookings-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.booking-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #dfe3eb;
+  border-radius: 7px;
+  padding: 0 12px;
+  width: 350px;
+  color: #7b8495;
+}
+
+.booking-search input {
+  border: none;
+  outline: none;
+  padding: 11px 0;
+  width: 100%;
+}
+
+.admin-bookings-toolbar select {
+  padding: 10px 14px;
+  border: 1px solid #dfe3eb;
+  border-radius: 7px;
+  background: white;
+}
+
+.admin-bookings-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.admin-bookings-table th {
+  background: #f7f8fb;
+  color: #687386;
+  text-align: left;
+  padding: 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.admin-bookings-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f4;
+  color: #344054;
+  font-size: 13px;
+}
+
+.admin-bookings-table td strong,
+.admin-bookings-table td small {
+  display: block;
+}
+
+.admin-bookings-table td small {
+  margin-top: 5px;
+  color: #8992a3;
+}
+
+.booking-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.booking-status.confirmed {
+  background: #e7f7ee;
+  color: #18834a;
+}
+
+.booking-status.cancelled {
+  background: #fff0f0;
+  color: #c53c3c;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-booking-button,
+.cancel-booking-button {
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.view-booking-button {
+  background: #eef2f8;
+  color: #243b63;
+}
+
+.cancel-booking-button,
+.modal-cancel-booking {
+  background: #fff0f0;
+  color: #c53c3c;
+}
+
+.booking-message,
+.booking-error {
+  text-align: center;
+  padding: 35px;
+  color: #7b8495;
+}
+
+.booking-error {
+  color: #c53c3c;
+}
+
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.booking-details-modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  padding: 25px;
+}
+
+.booking-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.booking-modal-header button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.booking-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+}
+
+.booking-detail-row span {
+  color: #7b8495;
+}
+
+.booking-detail-row strong {
+  color: #26364f;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.modal-cancel-booking {
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 7px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .admin-booking-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-bookings-content {
+    padding: 18px;
+  }
+
+  .admin-booking-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-bookings-toolbar {
+    flex-direction: column;
+  }
+
+  .booking-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admin-bookings-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
