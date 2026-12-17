@@ -10,7 +10,9 @@ function ProtectedRoute({ adminOnly = false }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (adminOnly && user.role !== "ADMIN") {
+  const isAdmin = user.role?.toUpperCase() === "ADMIN";
+
+  if (adminOnly && !isAdmin) {
     return <Navigate to="/dashboard" replace />;
   }
 

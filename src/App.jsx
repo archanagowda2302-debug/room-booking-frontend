@@ -26,16 +26,25 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
 
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
+          {/* Protected User Routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/rooms" element={<Rooms />} />
             <Route path="/my-bookings" element={<MyBookings />} />
+          </Route>
+
+          {/* Admin Only Routes */}
+          <Route element={<ProtectedRoute adminOnly={true} />}>
             <Route path="/admin/rooms" element={<AdminRooms />} />
             <Route path="/admin/bookings" element={<AdminBookings />} />
           </Route>
+
+          {/* Unknown Routes */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
